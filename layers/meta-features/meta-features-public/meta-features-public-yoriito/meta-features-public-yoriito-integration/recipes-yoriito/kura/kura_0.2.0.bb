@@ -40,6 +40,7 @@ SRC_URI += " \
     file://debian/rules;subdir=kura-${PV} \
     file://debian/source/format;subdir=kura-${PV} \
     file://debian/kura.crinit;subdir=kura-${PV} \
+    file://0001-consumer-server-avoid-let-chains.patch \
 "
 
 S = "${WORKDIR}/kura-${PV}"
