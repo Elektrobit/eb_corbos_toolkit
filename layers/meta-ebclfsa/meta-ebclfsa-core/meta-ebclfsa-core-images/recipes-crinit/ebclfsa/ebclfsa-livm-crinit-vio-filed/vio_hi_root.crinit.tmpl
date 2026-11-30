@@ -1,0 +1,5 @@
+NAME = ${EBCLFSA_LIVM_HI_ROOT_DEV}_vio_hi_root
+
+COMMAND = /usr/sbin/e2fsck -y /dev/${EBCLFSA_LIVM_HI_ROOT_DEV}
+COMMAND = /usr/sbin/vio_filed -F -w -f /dev/${EBCLFSA_LIVM_HI_ROOT_DEV} -d /dev/hvc1
+RESPAWN = NO

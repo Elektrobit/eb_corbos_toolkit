@@ -1,0 +1,16 @@
+bootloader --ptable msdos
+
+# Boot files
+part /boot --source=rootfs --fstype=vfat --label="boot" --align=4096 --fixed-size=150M --rootfs-dir="${IMAGE_ROOTFS}/usr/share/fiasco/${EBCL_PLATFORM}/images/${EBCL_HV_VARIANT}"
+
+# LIVM root
+part /livm-root --source=rootfs --fstype=ext4 --label="livm_root" --align=4096 --fixed-size=${EBCLFSA_LIVM_ROOTFS_PARTITION_SIZE_MB}M --rootfs-dir="${IMAGE_ROOTFS}/livm_root"
+
+# LIVM persistent data
+part /livm-data --fstype=ext4 --label="livm_data" --align=4096 --fixed-size=${EBCLFSA_LIVM_DATA_PARTITION_SIZE_MB}M
+
+# HIVM root
+part /hivm-root --source=rootfs --fstype=ext4 --label="hivm_root" --align=4096 --fixed-size=${EBCLFSA_HIVM_ROOTFS_PARTITION_SIZE_MB}M --rootfs-dir="${IMAGE_ROOTFS}/hivm_root"
+
+# HIVM persistent data
+part /hivm-data --fstype=ext4 --label="hivm_data" --align=4096 --fixed-size=${EBCLFSA_HIVM_DATA_PARTITION_SIZE_MB}M

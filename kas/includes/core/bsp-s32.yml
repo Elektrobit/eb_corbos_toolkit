@@ -1,0 +1,9 @@
+# Copyright 2026 Elektrobit. All rights reserved.
+
+header:
+  version: 18
+
+repos:
+  meta-ebclfsa:
+    layers:
+      meta-ebclfsa-core/meta-ebclfsa-core-bsp/meta-ebclfsa-core-bsp-s32:

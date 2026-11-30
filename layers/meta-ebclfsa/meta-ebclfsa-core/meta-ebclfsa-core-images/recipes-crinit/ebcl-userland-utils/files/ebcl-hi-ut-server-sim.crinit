@@ -1,0 +1,6 @@
+NAME = ebcl-hi-ut-server
+
+COMMAND = /usr/bin/env CFL_ENABLE_SIM=1 /usr/bin/hi-ut-server
+
+DEPENDS = @provided:network
+PROVIDES =

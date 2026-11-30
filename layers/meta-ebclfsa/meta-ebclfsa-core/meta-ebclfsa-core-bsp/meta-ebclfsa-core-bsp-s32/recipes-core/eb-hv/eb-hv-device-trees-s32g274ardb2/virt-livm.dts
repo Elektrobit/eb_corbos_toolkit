@@ -1,0 +1,245 @@
+/dts-v1/;
+// Copyright 2026 Elektrobit. All rights reserved.
+
+/include/ "virt-livm-common.dtsi"
+/include/ "shm-base.dtsi"
+
+/ {
+	aliases {
+		pfe2 = &pfe_netif2;
+	};
+
+	reserved-memory {
+		pfe_reserved_bmu2: pfebufs@34000000 {
+			compatible = "nxp,s32g-pfe-bmu2-pool";
+			/* BMU2: 512 KB */
+			reg = <0 0x34000000 0 0x80000>;
+			no-map;
+			status = "okay";
+		};
+
+		pfe_reserved_rt: pfebufs@34080000 {
+			compatible = "nxp,s32g-pfe-rt-pool";
+			/* RT: 128 KB */
+			reg = <0 0x34080000 0 0x20000>;
+			no-map;
+			status = "okay";
+		};
+
+		pfe_reserved: pfebufs@83200000 {
+			compatible = "shared-dma-pool";
+			/* 4 MB - 128 KB */
+			reg = <0 0x83200000 0 0x3e0000>;
+			no-map;
+			status = "okay";
+		};
+
+		pfe_reserved_bdr: pfebufs@835e0000 {
+			compatible = "nxp,s32g-pfe-bdr-pool";
+			/* 128 KB */
+			reg = <0 0x835e0000 0 0x20000>;
+			status = "okay";
+		};
+	};
+
+
+	pfe_axi_clk: pfe_axi_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <300000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	pfe_pe_clk: pfe_pe_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <600000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	pfe: pfe@46000000 {
+			compatible = "nxp,s32g-pfe";
+			reg = <0x0 0x46000000 0x0 0x1000000>,
+			      <0x0 0x4007ca00 0x0 0x100>;
+			reg-names = "pfe-cbus", "s32g-main-gpr";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			interrupt-parent = <&gic>;
+			interrupts = <0 190 1>,
+				     <0 191 1>,
+				     <0 192 1>,
+				     <0 194 1>,
+				     <0 196 1>,
+				     <0 197 1>;
+			interrupt-names = "hif0", "hif1", "hif2",
+					  "bmu", "upegpt", "safety";
+			clocks = <&pfe_axi_clk>, <&pfe_pe_clk>;
+			clock-names = "pfe_sys", "pfe_pe";
+			dma-coherent;
+			memory-region = <&pfe_reserved_bmu2>, <&pfe_reserved_rt>, <&pfe_reserved>;
+			memory-region-names = "pfe-bmu2-pool", "pfe-rt-pool", "pfe-shared-pool";
+			nxp,fw-class-name = "s32g_pfe_class.fw";
+			nxp,fw-util-name = "s32g_pfe_util.fw";
+			nxp,pfeng-ihc-channel = <0>;
+			status = "okay";
+
+			/* MDIO on EMAC 2 */
+			pfe_mdio2: mdio@2 {
+				compatible = "nxp,s32g-pfe-mdio";
+				#address-cells = <1>;
+				#size-cells = <0>;
+				reg = <2>;
+			};
+
+			/* Network interface 'pfe2' */
+			pfe_netif2: ethernet@12 {
+				compatible = "nxp,s32g-pfe-netif";
+				status = "okay";
+				reg = <12>;
+				local-mac-address = [ 00 04 9F BE EF 02 ];
+				nxp,pfeng-if-name = "pfe2";
+				nxp,pfeng-hif-channels = <2>;
+				nxp,pfeng-linked-phyif = <2>;
+				clocks = <&gmac_rx_clk>, <&gmac_tx_clk>;
+				clock-names = "rx_rgmii", "tx_rgmii";
+			};
+		};
+
+	gmac_rx_clk: gmac_rx_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <125000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	gmac_tx_clk: gmac_tx_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <125000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	xbar_clk: xbar_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <400000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	xbar_div3_clk: xbar_div3_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <133333333>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	gmac0: ethernet@4033c000 {
+		compatible = "nxp,s32g2-dwmac";
+		reg = <0x0 0x4033c000 0x0 0x2000>, /* gmac IP */
+		      <0x0 0x4007c004 0x0 0x4>;    /* S32 CTRL_STS reg */
+		interrupt-parent = <&gic>;
+		interrupts = <0 57 4>, /* GIC_SPI 57 IRQ_TYPE_LEVEL_HIGH */
+			     <0 58 4>,
+			     <0 59 4>,
+			     <0 60 4>,
+			     <0 61 4>,
+			     <0 62 4>,
+			     <0 63 4>,
+			     <0 64 4>,
+			     <0 65 4>,
+			     <0 66 4>,
+			     <0 67 4>;
+		interrupt-names = "macirq",
+				  "tx0", "rx0", "tx1", "rx1",
+				  "tx2", "rx2", "tx3", "rx3",
+				  "tx4", "rx4";
+		tx-fifo-depth = <20480>;
+		rx-fifo-depth = <20480>;
+		phy-handle = <&mdio_a_phy1>;
+		phy-mode = "rgmii-id";
+		dma-coherent;
+		snps,mtl-rx-config = <&mtl_rx_setup_gmac0>;
+		snps,mtl-tx-config = <&mtl_tx_setup_gmac0>;
+		clocks = <&xbar_clk>, <&xbar_clk>, <&gmac_rx_clk>, <&gmac_tx_clk>;
+		clock-names = "stmmaceth", "pclk", "rx", "tx";
+		local-mac-address = [E0 11 11 11 11 11];
+		status = "okay";
+
+		mtl_rx_setup_gmac0: rx-queues-config {
+			snps,rx-queues-to-use = <5>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			queue@0 {};
+			queue@1 {};
+			queue@2 {};
+			queue@3 {};
+			queue@4 {};
+		};
+		mtl_tx_setup_gmac0: tx-queues-config {
+			snps,tx-queues-to-use = <5>;
+			#address-cells = <1>;
+			#size-cells = <0>;
+			queue@0 {};
+			queue@1 {};
+			queue@2 {};
+			queue@3 {};
+			queue@4 {};
+		};
+		gmac0_mdio: mdio0 {
+			compatible = "snps,dwmac-mdio";
+			#address-cells = <1>;
+			#size-cells = <0>;
+			mdio_a_phy1: ethernet-phy@1 {
+				#address-cells = <1>;
+				#size-cells = <0>;
+				max-speed = <1000>;
+				reg = <1>;
+			};
+		};
+	};
+
+	sdhc_clk: sdhc_clk {
+		compatible = "fixed-clock";
+		#clock-cells = <0>;
+		clock-frequency = <400000000>;
+		clock-accuracy = <1>;
+		status = "okay";
+	};
+
+	usdhc0: mmc@402f0000 {
+		compatible = "nxp,s32g2-usdhc";
+		reg = <0x0 0x402f0000 0x0 0x1000>;
+		interrupts = <0 36 4>; /* <GIC_SPI 36 IRQ_TYPE_LEVEL_HIGH>; */
+		clocks = <&xbar_div3_clk>, <&xbar_clk>, <&sdhc_clk>;
+		clock-names = "ipg", "ahb", "per";
+		bus-width = <8>;
+		no-1-8-v;
+		status = "okay";
+	};
+
+	logbuf@c0400000 {
+		compatible = "l4,logbuf";
+		reg = <0x00 0xc0400000 0x00 0x100000>;
+		l4vmm,vbus-dev = "l4,logbuf";
+		status = "okay";
+	};
+};
+
+&pfe_mdio2 {
+	/* AR8035 */
+	pfe_mdio_b_phy4: ethernet-phy@4 {
+		reg = <4>;
+	};
+	/* SJA1110's phys: 0x09-0x0e */
+};
+
+&pfe_netif2 {
+	phy-mode = "rgmii-id";
+	phy-handle = <&pfe_mdio_b_phy4>;
+};

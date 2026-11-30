@@ -1,0 +1,9 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_install:
+	install -dm0755 debian/${PN}/boot
+	dtc -I dts -O dtb -o debian/${PN}/boot/virt-livm.dtb virt-livm.dts
+	dtc -I dts -O dtb -o debian/${PN}/boot/virt-hivm.dtb virt-hivm.dts

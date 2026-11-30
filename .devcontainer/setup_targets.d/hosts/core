@@ -1,0 +1,9 @@
+# Static hostname mappings for core reference images
+127.0.0.1 coredev-livm-qemuarm64
+127.0.0.1 coredev-hivm-qemuarm64
+192.168.7.2 coredev-livm-s32g274ardb2
+192.168.7.100 coredev-hivm-s32g274ardb2
+192.168.7.2 coredev-livm-s32g399ardb3
+192.168.7.100 coredev-hivm-s32g399ardb3
+192.168.7.2 fastdev-s32g274ardb2
+192.168.7.2 fastdev-s32g399ardb3

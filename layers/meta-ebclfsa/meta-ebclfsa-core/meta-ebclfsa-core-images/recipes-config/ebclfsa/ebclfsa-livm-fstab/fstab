@@ -1,0 +1,8 @@
+# Persistent data partition
+LABEL=livm_data /data           auto        defaults    0 2
+
+# Temporary and pseudofilesystems
+none            /dev/shm        tmpfs       defaults    0 0
+none            /sys/fs/cgroup  cgroup2     defaults    0 0
+none            /tmp            tmpfs       defaults    0 0
+none            /var/log        tmpfs       defaults    0 0

@@ -1,0 +1,6 @@
+NAME = ebcl-li-ut-server
+
+COMMAND = /usr/bin/li-ut-server -vv
+
+DEPENDS = @provided:fstab @provided:network @provided:syslog
+PROVIDES =

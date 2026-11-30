@@ -1,0 +1,12 @@
+# Copyright 2026 Elektrobit. All rights reserved.
+
+---
+shms:
+  - name: "fbshm"
+    size: 0x3000000 # 48 * 1024 * 1024
+  - name: "proxycomshm"
+    size: 0x200000
+  - name: "hicomshm"
+    size: 0x21000
+  - name: "tmshm"
+    size: 0x1000

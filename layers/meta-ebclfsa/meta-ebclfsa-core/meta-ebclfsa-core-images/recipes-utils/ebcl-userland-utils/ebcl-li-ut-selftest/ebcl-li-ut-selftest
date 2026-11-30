@@ -1,0 +1,44 @@
+#!/bin/sh -eu
+
+echo "Running ebcl-userland-utils LI self-test..."
+
+if [ -z "$(pgrep li-ut-server)" ]; then
+    echo "li-ut-server is not running!"
+    exit 1
+fi
+
+if ! command -v ut-client > /dev/null; then
+    echo "ut-client not found!"
+    exit 1
+fi
+
+TEST_CMD="upper"
+TEST_STRING="abcdefghijklmnopqrstuvwxyz"
+TEST_EXPECTED_RESULT="$(echo "${TEST_STRING}" | tr '[:lower:]' '[:upper:]')"
+IP_HIVM="192.168.7.100"
+IP_LIVM="192.168.7.2"
+PORT_HIVM="5000"
+PORT_LIVM="5001"
+
+do_test() {
+    IP="${1}"
+    PORT="${2}"
+    DEST="${3}"
+    TEST_RESOURCE="common/${DEST}/simple/string-functions"
+
+    echo "Sending '${TEST_CMD}' command to ${DEST} on ${IP}:${PORT}"
+    TEST_RESULT="$(ut-client --silent --address="${IP}" --port="${PORT}" --destination="${DEST}" --command="${TEST_CMD}" "${TEST_RESOURCE}" "${TEST_STRING}")"
+
+    if [ "${TEST_RESULT}" != "${TEST_EXPECTED_RESULT}" ]; then
+        echo "Failed! Expected '${TEST_EXPECTED_RESULT}', but received '${TEST_RESULT}'"
+        exit 1
+    fi
+
+    echo "Sent '${TEST_STRING}', received '${TEST_RESULT}'"
+}
+
+do_test "${IP_HIVM}" "${PORT_HIVM}" hi
+do_test "${IP_LIVM}" "${PORT_LIVM}" li
+
+echo "---"
+echo "The ebcl-userland-utils LI self-test completed successfully"

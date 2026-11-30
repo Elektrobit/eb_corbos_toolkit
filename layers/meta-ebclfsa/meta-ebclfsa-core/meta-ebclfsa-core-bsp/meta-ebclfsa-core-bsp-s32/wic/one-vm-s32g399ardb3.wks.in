@@ -1,0 +1,15 @@
+bootloader --ptable msdos
+
+# Bootloader
+part --source=rawcopy --sourceparams="file=${IMAGE_ROOTFS}/usr/lib/arm-trusted-firmware-s32/${MACHINE}/fip.s32,skip=512" --align=0 --no-table
+part --source=rawcopy --sourceparams="file=${IMAGE_ROOTFS}/boot/uboot.env" --offset=5120s --align=0 --fixed-size=8k --no-table
+
+# Hypervisor boot files
+part /boot --source=rootfs --fstype=vfat --label="boot" --align=4096 --fixed-size=150M --rootfs-dir="${IMAGE_ROOTFS}/usr/share/fiasco/${EBCL_PLATFORM}/images/${EBCL_HV_VARIANT}"
+
+# LIVM root
+# orphan_file is disabled because the user-provided userland ships e2fsck 1.46.5, which rejects it.
+part /livm-root --source=rootfs --fstype=ext4 --label="livm_root" --align=4096 --fixed-size=768M --rootfs-dir="${IMAGE_ROOTFS}/livm_root" --mkfs-extraopts="-F -i 8192 -O ^orphan_file"
+
+# LIVM persistent data
+part /livm-data --fstype=ext4 --label="livm_data" --align=4096 --fixed-size=100M --mkfs-extraopts="-i 8192 -O ^orphan_file"

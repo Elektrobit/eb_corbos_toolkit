@@ -1,0 +1,17 @@
+Source: ${PN}
+Section: embedded
+Priority: optional
+Maintainer: EB corbos Linux Team <info@elektrobit.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ ${DEBIAN_BUILD_DEPENDS}
+Rules-Requires-Root: no
+Standards-Version: 4.6.2
+
+Package: ${PN}
+Architecture: all
+Section: embedded
+Depends:
+ ${misc:Depends},
+Multi-Arch: foreign
+Description: EBHV safety configurations for ${MACHINE}.

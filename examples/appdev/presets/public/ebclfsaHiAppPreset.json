@@ -9,19 +9,8 @@
     ],
     "configurePresets": [
         {
-            "name": "base-hi",
-            "inherits": "base",
-            "hidden": true,
-            "cacheVariables": {
-                "IS_FASTDEV": {
-                    "type": "BOOL",
-                    "value": "TRUE"
-                }
-            }
-        },
-        {
             "name": "fastdev-hi-app-qemuarm64",
-            "inherits": "base-hi",
+            "inherits": "base-fastdev",
             "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
             "environment": {
                 "SYSROOT": "$env{SYSROOT_BASE}/fastdev-sdk-trixie-ebclfsa-ebcl-qemuarm64"
@@ -39,7 +28,7 @@
         },
         {
             "name": "fastdev-hi-app-rpi4b",
-            "inherits": "base-hi",
+            "inherits": "base-fastdev",
             "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
             "environment": {
                 "SYSROOT": "$env{SYSROOT_BASE}/fastdev-sdk-trixie-ebclfsa-rpi4b"

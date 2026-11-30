@@ -1,0 +1,6 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: eb_hv_device_trees
+
+Files: *
+Copyright: 2025, Elektrobit Automotive GmbH
+License: proprietary

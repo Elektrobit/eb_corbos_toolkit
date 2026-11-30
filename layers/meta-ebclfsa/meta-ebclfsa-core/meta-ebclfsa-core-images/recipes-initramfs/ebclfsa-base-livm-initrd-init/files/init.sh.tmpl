@@ -1,0 +1,80 @@
+#!/usr/bin/busybox sh
+
+# Mount pseudo-filesystems
+mount -t devtmpfs -o mode=0755,nosuid devtmpfs /dev
+mount -t proc -o nosuid,noexec,nodev proc /proc
+mount -t sysfs -o nosuid,noexec,nodev sysfs /sys
+mount -t cgroup2 none /sys/fs/cgroup
+mkdir -p /dev/pts
+mount -t devpts devpts /dev/pts
+mkdir -p /run
+mount -t tmpfs tmpfs /run
+mkdir -p /tmp
+mount -t tmpfs tmpfs /tmp
+
+for mod in ${KERNEL_MODULES}; do
+    echo "Loading module: ${mod}"
+    modprobe "${mod}"
+done
+
+root="/dev/${EBCLFSA_LIVM_DEV}"
+rootflags="defaults"
+rootfstype="auto"
+rootdelay="0"
+init="/sbin/init"
+
+for param in $(cat /proc/cmdline); do
+    val="$(echo "${param}" | cut -d'=' -f2-)"
+    case "${param}" in
+        root=*)
+            root="${val}"
+            echo "CMDLINE: root: ${root}"
+            ;;
+        rootflags=*)
+            rootflags="${val}"
+            echo "CMDLINE: rootflags: ${rootflags}"
+            ;;
+        rootfstype=*)
+            rootfstype="${val}"
+            echo "CMDLINE: rootfstype: ${rootfstype}"
+            ;;
+        rootdelay=*)
+            rootdelay="${val}"
+            echo "CMDLINE: rootdelay: ${rootdelay}"
+            ;;
+        init=*)
+            init="${val}"
+            echo "CMDLINE: init: ${init}"
+            ;;
+    esac
+done
+
+if [ -z "${root}" ]; then
+    echo "Missing root=xxx"
+    exit 1
+fi
+
+# Wait for the root device to appear
+for f in $(seq 1 "${rootdelay}"); do
+    if [ -b "${root}" ]; then
+        break
+    fi
+    sleep 1
+    echo "Waiting for root device: ${root}..."
+done
+
+if ! [ -b "${root}" ]; then
+    echo "Root device not found: ${root}"
+
+    echo "Entering rescue shell..."
+    exec /bin/busybox sh
+
+    exit 1
+fi
+
+mkdir -p /newroot
+mount -t "${rootfstype}" -o "${rootflags}" "${root}" /newroot
+
+echo "Switching to new rootfs: ${root}"
+
+exec switch_root /newroot "${init}"

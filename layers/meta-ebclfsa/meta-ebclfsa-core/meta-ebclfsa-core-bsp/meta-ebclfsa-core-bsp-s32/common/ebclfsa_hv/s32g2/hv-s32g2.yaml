@@ -1,0 +1,115 @@
+# Copyright 2026 Elektrobit. All rights reserved.
+
+---
+shms:
+  - name: "wdgshm"
+    env: eb_aux_mem_1
+  - name: "monilisa_wdgshm"
+    env: eb_aux_mem_0
+
+vbus:
+  - name: "vm_hw"
+    devices:
+      - name: "usdhc0"
+        compatible: "nxp,s32g2-usdhc"
+        mmios:
+          - address: 0x402f0000
+            size: 0x1000
+        irqs:
+          - irq: 36
+            trigger: "level_high"
+
+      - name: "ethernet_gmac"
+        compatible: "nxp,s32g2-dwmac"
+        mmios:
+          - address: 0x4033c000
+            size: 0x2000
+          - address: 0x4007c004
+            size: 0x4
+        irqs:
+          - irq: 57
+            trigger: "level_high"
+          - irq: 58
+            trigger: "level_high"
+          - irq: 59
+            trigger: "level_high"
+          - irq: 60
+            trigger: "level_high"
+          - irq: 61
+            trigger: "level_high"
+          - irq: 62
+            trigger: "level_high"
+          - irq: 63
+            trigger: "level_high"
+          - irq: 64
+            trigger: "level_high"
+          - irq: 65
+            trigger: "level_high"
+          - irq: 66
+            trigger: "level_high"
+          - irq: 67
+            trigger: "level_high"
+
+      - name: "pfe"
+        compatible: "nxp,s32g-pfe"
+        mmios:
+          - address: 0x46000000
+            size: 0x1000000
+          - address: 0x4007ca00
+            size: 0x100
+        irqs:
+          - irq: 190
+            trigger: "rising_edge"
+          - irq: 191
+            trigger: "rising_edge"
+          - irq: 192
+            trigger: "rising_edge"
+          - irq: 194
+            trigger: "rising_edge"
+          - irq: 196
+            trigger: "rising_edge"
+          - irq: 197
+            trigger: "rising_edge"
+
+      - name: "pfe_bmu"
+        compatible: "nxp,s32g-pfe-bmu2-pool"
+        mmios:
+          - address: 0x34000000
+            size: 0x80000
+
+      - name: "pfe_res_rt"
+        compatible: "nxp,s32g-pfe-rt-pool"
+        mmios:
+          - address: 0x34080000
+            size: 0x20000
+
+      - name: "pfe_res"
+        compatible: "shared-dma-pool"
+        mmios:
+          - address: 0x83200000
+            size: 0x3e0000
+            cached: true
+
+      - name: "pfe_res_bdr"
+        compatible: "nxp,s32g-pfe-bdr-pool"
+        mmios:
+          - address: 0x835e0000
+            size: 0x20000
+            cached: true
+
+      - name: "siul2"
+        compatible: "fsl,s32gen1-siul2_0"
+        mmios:
+          - address: 0x4009c000
+            size: 0x2000
+
+      - name: "lisa_bootmode"
+        mmios:
+          - address: 0x83ffe000
+            size: 0x1000
+
+      - name: "logbuf"
+        compatible: "l4,logbuf"
+        mmios:
+          - address: 0xc0400000
+            size: 0x100000

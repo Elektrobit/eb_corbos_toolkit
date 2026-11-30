@@ -1,0 +1,133 @@
+{
+    "version": 4,
+    "cmakeMinimumRequired": {
+        "major": 3,
+        "minor": 23
+    },
+    "include": [
+        "/usr/share/cmake/ebclfsa/presets/ebclfsaBasePreset.json"
+    ],
+    "configurePresets": [
+        {
+            "name": "coredev-hi-app-hivm-qemuarm64",
+            "inherits": "base",
+            "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
+            "environment": {
+                "SYSROOT": "$env{SYSROOT_BASE}/coredev-hivm-sdk-trixie-ebclfsa-ebcl-qemuarm64"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSROOT": {
+                    "type": "STRING",
+                    "value": "$env{SYSROOT}"
+                },
+                "TARGET_HOST": {
+                    "type": "STRING",
+                    "value": "coredev-hivm-qemuarm64"
+                },
+                "GDB_PORT": {
+                    "type": "STRING",
+                    "value": "3334"
+                }
+            }
+        },
+        {
+            "name": "coredev-hi-app-hivm-s32g274ardb2",
+            "inherits": "base",
+            "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
+            "environment": {
+                "SYSROOT": "$env{SYSROOT_BASE}/coredev-hivm-sdk-trixie-ebclfsa-s32g274ardb2"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSROOT": {
+                    "type": "STRING",
+                    "value": "$env{SYSROOT}"
+                },
+                "TARGET_HOST": {
+                    "type": "STRING",
+                    "value": "coredev-hivm-s32g274ardb2"
+                }
+            }
+        },
+        {
+            "name": "coredev-hi-app-hivm-s32g399ardb3",
+            "inherits": "base",
+            "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
+            "environment": {
+                "SYSROOT": "$env{SYSROOT_BASE}/coredev-hivm-sdk-trixie-ebclfsa-s32g399ardb3"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSROOT": {
+                    "type": "STRING",
+                    "value": "$env{SYSROOT}"
+                },
+                "TARGET_HOST": {
+                    "type": "STRING",
+                    "value": "coredev-hivm-s32g399ardb3"
+                }
+            }
+        },
+        {
+            "name": "fastdev-hi-app-s32g274ardb2",
+            "inherits": "base-fastdev",
+            "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
+            "environment": {
+                "SYSROOT": "$env{SYSROOT_BASE}/fastdev-sdk-trixie-ebclfsa-s32g274ardb2"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSROOT": {
+                    "type": "STRING",
+                    "value": "$env{SYSROOT}"
+                },
+                "TARGET_HOST": {
+                    "type": "STRING",
+                    "value": "fastdev-s32g274ardb2"
+                }
+            }
+        },
+        {
+            "name": "fastdev-hi-app-s32g399ardb3",
+            "inherits": "base-fastdev",
+            "toolchainFile": "$env{TOOLCHAIN_BASE}/compositions/toolchain-clang-hi-arm64.cmake",
+            "environment": {
+                "SYSROOT": "$env{SYSROOT_BASE}/fastdev-sdk-trixie-ebclfsa-s32g399ardb3"
+            },
+            "cacheVariables": {
+                "CMAKE_SYSROOT": {
+                    "type": "STRING",
+                    "value": "$env{SYSROOT}"
+                },
+                "TARGET_HOST": {
+                    "type": "STRING",
+                    "value": "fastdev-s32g399ardb3"
+                }
+            }
+        }
+    ],
+    "buildPresets": [
+        {
+            "name": "coredev-hi-app-hivm-qemuarm64",
+            "configurePreset": "coredev-hi-app-hivm-qemuarm64",
+            "inherits": "base"
+        },
+        {
+            "name": "coredev-hi-app-hivm-s32g274ardb2",
+            "configurePreset": "coredev-hi-app-hivm-s32g274ardb2",
+            "inherits": "base"
+        },
+        {
+            "name": "coredev-hi-app-hivm-s32g399ardb3",
+            "configurePreset": "coredev-hi-app-hivm-s32g399ardb3",
+            "inherits": "base"
+        },
+        {
+            "name": "fastdev-hi-app-s32g274ardb2",
+            "configurePreset": "fastdev-hi-app-s32g274ardb2",
+            "inherits": "base"
+        },
+        {
+            "name": "fastdev-hi-app-s32g399ardb3",
+            "configurePreset": "fastdev-hi-app-s32g399ardb3",
+            "inherits": "base"
+        }
+    ]
+}

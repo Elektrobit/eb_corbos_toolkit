@@ -1,0 +1,17 @@
+Source: ${PN}
+Section: embedded
+Priority: optional
+Maintainer: Elektrobit <info@elektrobit.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ u-boot-tools,
+Rules-Requires-Root: no
+Standards-Version: 4.6.2
+
+Package: ${PN}
+Architecture: all
+Depends:
+ ${misc:Depends},
+Multi-Arch: foreign
+Description: U-Boot environment for ${MACHINE}
+ U-Boot environment file for booting an EBcL boot image on a ${MACHINE}.

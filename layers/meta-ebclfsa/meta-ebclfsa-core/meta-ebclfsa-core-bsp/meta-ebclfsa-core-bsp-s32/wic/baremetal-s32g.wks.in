@@ -1,0 +1,12 @@
+bootloader --ptable msdos
+
+# Bootloader
+# BL2 image, the first 512 bytes are skipped to keep the partition table intact
+part --source=rawcopy --sourceparams="file=${IMAGE_ROOTFS}/usr/lib/arm-trusted-firmware-s32/${MACHINE}/bl2_w_dtb.s32,skip=512" --align=0 --no-table
+part --source=rawcopy --sourceparams="file=${IMAGE_ROOTFS}/boot/uboot.env" --offset=5120s --align=0 --fixed-size=8k --no-table
+
+part / --source=rootfs --fstype=ext4 --label="root" --align=4096 --fixed-size=${EBCLFSA_FASTDEV_ROOTFS_PARTITION_SIZE_MB}M
+part /data --fstype=ext4 --label="data" --align=4096 --fixed-size=${EBCLFSA_FASTDEV_DATA_PARTITION_SIZE_MB}M
+
+# FIP image, BL2 loads it from the third MBR entry (built with FIP_PART=2)
+part --source=rawcopy --sourceparams="file=${IMAGE_ROOTFS}/usr/lib/arm-trusted-firmware-s32/${MACHINE}/fip.bin" --system-id=0xda --align=4096 --fixed-size=4M

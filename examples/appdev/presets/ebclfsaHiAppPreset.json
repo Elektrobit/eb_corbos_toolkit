@@ -5,6 +5,7 @@
         "minor": 23
     },
     "include": [
+        "core/ebclfsaHiAppPreset.json",
         "public/ebclfsaHiAppPreset.json"
     ]
 }

@@ -1,0 +1,20 @@
+# Copyright 2026 Elektrobit. All rights reserved.
+
+header:
+  version: 18
+  includes:
+    # EB corbos Linux for Safety Applications - Core Base Layers & Configurations
+    - "kas/includes/core/base.yml"
+
+build_system: isar
+
+repos:
+  meta-ebclfsa:
+    layers:
+      meta-ebclfsa-public/meta-ebclfsa-public-bsp:
+      meta-ebclfsa-public/meta-ebclfsa-public-images:
+      meta-ebclfsa-core/meta-ebclfsa-core-bsp:
+      meta-ebclfsa-core/meta-ebclfsa-core-images:
+
+target:
+  - "coredev"

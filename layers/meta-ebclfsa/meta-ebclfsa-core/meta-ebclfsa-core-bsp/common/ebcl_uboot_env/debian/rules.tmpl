@@ -1,0 +1,10 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_build:
+	mkenvimage -s 8192 -o debian/uboot.env uboot.env.in
+
+override_dh_auto_install:
+	install -Dm0644 debian/uboot.env debian/${PN}/boot/uboot.env

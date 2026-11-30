@@ -13,9 +13,9 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC}/pool/main/l/linux-ebclfsa-fastdev/linux-image-ebclfsa-fastdev_6.12.94-cip26-ebclfsa1+r0_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "73b0179e84f8e0915816f5185bbfa91f"
-SRC_URI[deb0.sha1sum] = "a3a197a76734654a0bf724eb80906da134bcc299"
-SRC_URI[deb0.sha256sum] = "e040f7a4d3b455752429e6f40a7c4cb9655b9756d79a49a2a79b93131b5729a8"
+SRC_URI[deb0.md5sum] = "cd53b5203ec39a26f5797bd5b75cb284"
+SRC_URI[deb0.sha1sum] = "135655c2043a1c60657c6846e22c41fa1ac94194"
+SRC_URI[deb0.sha256sum] = "96ccbfa2c238eeb7f74806d0f8070eebab067ada8261c733405f060c3ce8b2a0"
 
 RDEPENDS = " \
     kmod \

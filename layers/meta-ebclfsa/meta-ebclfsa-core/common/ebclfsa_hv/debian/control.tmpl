@@ -1,0 +1,25 @@
+Source: ${PN}
+Section: embedded
+Priority: optional
+Maintainer: Elektrobit GmbH <info@elektrobit.com>
+Build-Depends:
+ debhelper-compat (= 13),
+ perl:native,
+ python3-jinja2,
+ ebcl-hypervisor-configurator,
+ eb-hv-${EBCL_PLATFORM},
+ eb-hv-${EBCL_PLATFORM}-tools,
+ eb-hv-${EBCL_PLATFORM}-${EBCL_HV_VARIANT}-config-extension,
+ eb-hv-device-trees-${MACHINE},
+ eb-hv-safety-configuration-build-${EBCL_PLATFORM},
+Rules-Requires-Root: no
+Standards-Version: 4.6.2
+
+Package: ${PN}-${EBCL_PLATFORM}-${EBCL_HV_VARIANT}
+Architecture: all
+Section: embedded
+Depends:
+ ${misc:Depends},
+Description: EB corbos Hypervisor boot ${EBCL_HV_VARIANT} image for the ${EBCL_PLATFORM} platform
+ Boot image for the EB corbos Hypervisor in the ${EBCL_HV_VARIANT} configuration for the
+ ${EBCL_PLATFORM} platform.

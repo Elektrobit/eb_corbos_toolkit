@@ -4,6 +4,7 @@ header:
   version: 18
   includes:
     - "kas/includes/public/isar.yml"
+    - "kas/includes/core/prebuilt-asset-mirrors.yml"
 
 distro: "trixie-ebclfsa"
 machine: "ebcl-qemuarm64"

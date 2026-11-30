@@ -13,8 +13,8 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC}/pool/main/l/linux-ebclfsa-fastdev-rpi/linux-image-ebclfsa-fastdev-rpi-dbg_6.12.94-cip26-ebclfsa1+r0_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "0179b5b7f94a00a6c7aaa1634ce38c40"
-SRC_URI[deb0.sha1sum] = "936a7d58e97165128b0b754d27ee443a9a66a5f6"
-SRC_URI[deb0.sha256sum] = "7f9d2a6d96c4b5b431fc6620dd28698eaaffb2cc4a530fcb7e9c43d02496454f"
+SRC_URI[deb0.md5sum] = "f39d0b491d95b0f8d7ede08481c10861"
+SRC_URI[deb0.sha1sum] = "30d94f7216dab39e90f798d2b75028cc50623a58"
+SRC_URI[deb0.sha256sum] = "a220149273d42759fb2d6f7f95d48aa947ddc5344207ca0fc9a5ef796f82b79b"
 
 

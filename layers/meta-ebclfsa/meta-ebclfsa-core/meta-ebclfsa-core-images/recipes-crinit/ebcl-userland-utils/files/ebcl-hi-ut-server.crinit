@@ -1,0 +1,6 @@
+NAME = ebcl-hi-ut-server
+
+COMMAND = /usr/bin/hi-ut-server -v
+
+DEPENDS = @provided:network
+PROVIDES =

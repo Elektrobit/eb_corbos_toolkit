@@ -1,0 +1,70 @@
+#!/usr/bin/make -f
+
+L4IMAGE := /usr/share/fiasco/tools/bin/l4image
+
+EBCL_HV_IMAGES_PATH := /usr/share/fiasco/${EBCL_PLATFORM}/images
+ifeq (${EBCL_HV_VARIANT},ml)
+EBCL_HV_IMAGE := $(EBCL_HV_IMAGES_PATH)/bootstrap.uimage
+else
+EBCL_HV_IMAGE := $(EBCL_HV_IMAGES_PATH)/bootstrap_${EBCL_HV_VARIANT}.uimage
+endif
+
+SPECIALIZATION_DIR := /usr/share/fiasco/${EBCL_PLATFORM}/config/${EBCL_HV_VARIANT}
+
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_configure:
+	install -dm0755 debian/_build_${EBCL_HV_VARIANT}/modules
+# Support optional local init.ned.j2 override: if present in the source tree,
+# create a local copy of the specialization with the custom template applied.
+# The placeholder @@EBCL_PLATFORM@@ in the override is replaced with the actual
+# platform value at build time.
+ifeq ($(wildcard init.ned.j2),init.ned.j2)
+	install -dm0755 debian/_specialization
+	cp $(SPECIALIZATION_DIR)/* debian/_specialization/
+	sed 's/@@EBCL_PLATFORM@@/${EBCL_PLATFORM}/g' init.ned.j2 > debian/_specialization/init.ned.j2
+	hypervisor_config \
+		--specialization debian/_specialization \
+		${EBCL_PLATFORM}/hv-${HVCONF}-${EBCL_PLATFORM}.yaml debian/_build_${EBCL_HV_VARIANT}/modules
+else
+	hypervisor_config \
+		--specialization $(SPECIALIZATION_DIR) \
+		${EBCL_PLATFORM}/hv-${HVCONF}-${EBCL_PLATFORM}.yaml debian/_build_${EBCL_HV_VARIANT}/modules
+endif
+
+override_dh_auto_build:
+	install -dm0755 debian/_build_${EBCL_HV_VARIANT}/extract
+	$(L4IMAGE) -i $(EBCL_HV_IMAGE) \
+		--outputdir debian/_build_${EBCL_HV_VARIANT}/extract \
+		extract
+
+	install -Dm0644 livm-vmlinux \
+		debian/_build_${EBCL_HV_VARIANT}/modules/Image_livm
+
+	install -Dm0644 -t debian/_build_${EBCL_HV_VARIANT}/modules \
+		/boot/virt-livm.dtb
+
+ifneq (${HVCONF},one)
+	install -Dm0644 livm-initrd.img \
+		debian/_build_${EBCL_HV_VARIANT}/modules/ramdisk_livm
+
+	install -Dm0644 -t debian/_build_${EBCL_HV_VARIANT}/modules \
+		/boot/virt-hivm.dtb
+
+	install -Dm0644 hivm-vmlinux \
+		debian/_build_${EBCL_HV_VARIANT}/modules/Image_hivm
+endif
+	install -Dm0755 -t debian/_build_${EBCL_HV_VARIANT}/modules \
+		/usr/share/eb-hv-safety-configuration/${EBCL_PLATFORM}/*
+
+	$(L4IMAGE) -i $(EBCL_HV_IMAGE) \
+		-o debian/_build_${EBCL_HV_VARIANT}/bootstrap.uimage \
+		create \
+			--modules-list-file debian/_build_${EBCL_HV_VARIANT}/modules/modules.list \
+			--search-path debian/_build_${EBCL_HV_VARIANT}/modules:debian/_build_${EBCL_HV_VARIANT}/extract
+
+override_dh_auto_install:
+	install -Dm0644 debian/_build_${EBCL_HV_VARIANT}/bootstrap.uimage \
+		-t debian/${PN}-${EBCL_PLATFORM}-${EBCL_HV_VARIANT}/usr/share/fiasco/${EBCL_PLATFORM}/images/${EBCL_HV_VARIANT}

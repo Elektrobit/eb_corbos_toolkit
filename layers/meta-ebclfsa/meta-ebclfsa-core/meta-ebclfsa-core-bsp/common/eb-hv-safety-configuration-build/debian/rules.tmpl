@@ -1,0 +1,49 @@
+#!/usr/bin/make -f
+
+# Copyright 2026 Elektrobit. All rights reserved.
+
+#DH_VERBOSE=1
+
+## defined by bb template vars
+# mandatory target platform (e.g. qemu or s32g)
+PLATFORM_TYPE := ${EBHV_PLATFORM_TYPE}
+# optional data in regard to variant of platform (e.g. s32g2 or s32g3)
+TARGET_PLATFORM_VARIANT := ${EBHV_PLATFORM_VARIANT}
+# Path to headers provided by package eb-hv-${EBCL_PLATFORM}-ml-sdk 
+L4_INCLUDE_PATH := "/usr/share/l4/${EBCL_PLATFORM}/sdk/ml/include/:/usr/share/l4/${EBCL_PLATFORM}/sdk/ml/include/arm64/"
+# Out-of-tree build of the safety configuration provided by package eb-hv-${EBCL_PLATFORM}-ml-sdk
+SAFETY_CONFIGURATION_PATH := /usr/share/l4/${EBCL_PLATFORM}/sdk/ml/safety_configuration
+
+## static defines
+# location inside package for build result of safety configurations
+PKG_INSTALL_PATH := "/usr/share/eb-hv-safety-configuration/${EBCL_PLATFORM}"
+PKG_BUILD_LOCATION := "./ebtoolkit"
+# bb recipe (class) copies user safety configurations to this folder to make it available in debian packaging env
+CONFIG_SRC := $(wildcard debian/user_configs/*.cc)
+
+
+%:
+	dh $@ --buildsystem=none
+
+override_dh_auto_build:
+ifeq ($(DH_VERBOSE),1)
+	@echo "PLATFORM_TYPE=$(PLATFORM_TYPE)"
+	@echo "TARGET_PLATFORM_VARIANT=$(TARGET_PLATFORM_VARIANT)"
+	@echo "CONFIG_SRC: $(CONFIG_SRC)"
+endif
+	# copy out-of-tree build provided by eb-hv-${EBCL_PLATFORM}-ml-sdk to "writable" env
+	cp -r $(SAFETY_CONFIGURATION_PATH)/common .
+	cp -r $(SAFETY_CONFIGURATION_PATH)/ebtoolkit/ .
+	# copy desired config files to Makefile location
+ifneq ("$(CONFIG_SRC)","")
+	cp $(CONFIG_SRC) ./ebtoolkit
+else
+	echo "WARNING: no safety configuration was specified for the build"
+endif
+	# thus pass only filenames and other required env vars
+	SRC_CC="$(notdir $(CONFIG_SRC))" PLATFORM_TYPE="$(PLATFORM_TYPE)" TARGET_PLATFORM_VARIANT="$(TARGET_PLATFORM_VARIANT)" CPATH="$(L4_INCLUDE_PATH)" make -C ./ebtoolkit
+
+override_dh_auto_install:
+	install -dm0755 debian/eb-hv-safety-configuration-build-${EBCL_PLATFORM}/$(PKG_INSTALL_PATH)
+	# copy all files without extension and exclude Makefile
+	find ./ebtoolkit -type f ! -name '*.*' ! -name 'Makefile' -exec install -D {} debian/eb-hv-safety-configuration-build-${EBCL_PLATFORM}/$(PKG_INSTALL_PATH) \;

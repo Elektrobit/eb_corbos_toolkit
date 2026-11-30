@@ -1,0 +1,6 @@
+NAME = ebcl-li-ut-server
+
+COMMAND = /usr/bin/env CFL_ENABLE_SIM=1 /usr/bin/li-ut-server
+
+DEPENDS = @provided:network
+PROVIDES =

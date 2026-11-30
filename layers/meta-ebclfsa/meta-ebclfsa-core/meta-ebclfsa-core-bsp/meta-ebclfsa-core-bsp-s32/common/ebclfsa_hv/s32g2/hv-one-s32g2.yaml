@@ -1,0 +1,29 @@
+# Copyright 2026 Elektrobit. All rights reserved.
+
+---
+base:
+  - "../common/ebclfsa-shm.yaml"
+  - "./hv-s32g2.yaml"
+
+cons:
+  default_vm: "onevm"
+
+vms:
+  - name: "onevm"
+    kernel: "Image_livm"
+    ram: 512
+    cpus: 0x3 # CPU 0 + 1
+    dtb: "virt-livm.dtb"
+    vbus: "vm_hw"
+    shms:
+      - "wdgshm"
+      - "monilisa_wdgshm"
+      - "fbshm"
+      - "proxycomshm"
+      - "hicomshm"
+      - "tmshm"
+    virtio_block:
+      servers:
+        - "root"
+        - "data"
+    hi: true

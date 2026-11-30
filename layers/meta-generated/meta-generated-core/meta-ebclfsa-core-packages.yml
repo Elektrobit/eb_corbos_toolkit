@@ -1,0 +1,19 @@
+#
+# Copyright (c) Elektrobit Automotive GmbH
+# All rights exclusively reserved for Elektrobit Automotive GmbH,
+# unless otherwise expressly agreed.
+
+# Config file for the ebcl-reposync tool
+---
+layer: "meta-ebclfsa-core-packages"
+
+repos:
+  - name: "EBcLfSA core"
+    url: "https://artifactory.elektrobit.com/artifactory/eb_corbos_linux-snapshots-generic/EB-Linux/eb_corbos_toolkit/main/latest/ebclfsa-repos/core/apt"
+    distributions:
+      - "isar"
+    components:
+      - "main"
+    architectures:
+      - "amd64"
+      - "arm64"

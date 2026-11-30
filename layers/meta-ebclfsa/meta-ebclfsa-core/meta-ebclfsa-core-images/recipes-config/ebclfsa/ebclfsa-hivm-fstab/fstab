@@ -1,0 +1,8 @@
+# Persistent data partition
+LABEL=hivm_data /data           auto        noauto      0 2
+
+# Temporary and pseudofilesystems
+none            /dev/shm        tmpfs       defaults    0 0
+none            /sys/fs/cgroup  cgroup2     defaults    0 0
+none            /tmp            tmpfs       defaults    0 0
+none            /var/log        tmpfs       defaults    0 0
