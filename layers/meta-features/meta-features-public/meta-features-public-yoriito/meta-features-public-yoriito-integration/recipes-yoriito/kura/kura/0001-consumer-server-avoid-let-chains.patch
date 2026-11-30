@@ -1,0 +1,23 @@
+From: Elektrobit <info@elektrobit.com>
+Date: Fri, 27 Nov 2026 00:00:00 +0000
+Subject: [PATCH] consumer_server: avoid let chains
+
+Let chains are only stable since Rust 1.88, but the Debian Trixie toolchain
+provides Rust 1.85. Express the condition with matches!() instead, so that
+kura builds with the rustc from Debian Trixie main.
+
+Forwarded: not-needed (Debian/ISAR system-package build integration)
+---
+--- a/kura/src/controller/yoriito/consumer_server.rs
++++ b/kura/src/controller/yoriito/consumer_server.rs
+@@ -120,9 +120,7 @@
+         };
+ 
+         let current_signals = self.interactor.get_actual_state(condition);
+-        if let Ok(signals) = &current_signals
+-            && signals.is_empty()
+-        {
++        if matches!(&current_signals, Ok(signals) if signals.is_empty()) {
+             let error = common_viss::Error {
+                 number: common_viss::ErrorCode::ErrorNotFound as i32,
+                 reason: common_viss::ErrorReason::ReasonInvalidData as i32,
