@@ -142,13 +142,20 @@ install_ssh_target_pubkey() {
 
 EBCL_DEVICE_TREE ??= ""
 EBCL_COPY_DEVICE_TREE ??= "${EBCL_BOOTLOADER}"
+EBCL_DEVICE_TREE_EXTRA_PATH ??= ""
 copy_device_tree() {
-    if ! [ -e "${IMAGE_ROOTFS}"/lib/firmware/*/device-tree/"${EBCL_DEVICE_TREE}" ]; then
-        bbfatal "Device tree not found in rootfs: ${EBCL_DEVICE_TREE}"
-    fi
+    for device_tree_file in \
+        "${IMAGE_ROOTFS}"/lib/firmware/*/device-tree/"${EBCL_DEVICE_TREE}" \
+        "${IMAGE_ROOTFS}"/usr/lib/linux-image-*/"${EBCL_DEVICE_TREE}" \
+        ${EBCL_DEVICE_TREE_EXTRA_PATH}; do
+        if [ -f "${device_tree_file}" ]; then
+            sudo install -Dm0644 "${device_tree_file}" "${IMAGE_ROOTFS}/boot/fdt.dtb"
+            return 0
+        fi
+    done
 
-    sudo install -Dm0644 "${IMAGE_ROOTFS}"/lib/firmware/*/device-tree/"${EBCL_DEVICE_TREE}" \
-        "${IMAGE_ROOTFS}"/boot/fdt.dtb
+    bbfatal "Device tree not found in rootfs: ${EBCL_DEVICE_TREE}"
+
 }
 
 def ebcl_ssh_target_access_enabled(d):
