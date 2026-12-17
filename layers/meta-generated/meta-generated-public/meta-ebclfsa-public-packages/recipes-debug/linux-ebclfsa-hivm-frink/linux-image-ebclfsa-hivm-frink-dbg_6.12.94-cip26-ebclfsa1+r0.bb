@@ -13,8 +13,8 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC_BINARY}/pool/main/l/linux-ebclfsa-hivm-frink/linux-image-ebclfsa-hivm-frink-dbg_6.12.94-cip26-ebclfsa1+r0_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "127219c5e0510219fbe89151844e5f0d"
-SRC_URI[deb0.sha1sum] = "51a36d635c9f64dd76b9008cf76e9ccd5a50e4ca"
-SRC_URI[deb0.sha256sum] = "dfc8a3e12563a4f7088fe9be72723369d5095b15139df366c32411fda5d27bc6"
+SRC_URI[deb0.md5sum] = "53320b5b7b537e14a2c11109077eed31"
+SRC_URI[deb0.sha1sum] = "2653b2da88aa5d834f4acbd8d339b12ab8307676"
+SRC_URI[deb0.sha256sum] = "3908b31beb1a55f42a7c455115c14c1a39713017bb62d3fecc8335bc9201a865"
 
 

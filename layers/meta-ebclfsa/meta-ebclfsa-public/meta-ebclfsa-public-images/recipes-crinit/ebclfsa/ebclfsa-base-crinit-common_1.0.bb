@@ -8,6 +8,7 @@ inherit dpkg-raw
 MAINTAINER = "Elektrobit <info@elektrobit.com>"
 
 DEPENDS:append = " \
+    ebclfsa-base-modules-load \
     elosd \
     iputils-ping \
     netifd \
@@ -19,7 +20,12 @@ DEBIAN_DEPENDS:append = " , ${@ ', '.join(d.getVar('DEPENDS').split()) }"
 
 SRC_URI = " \
     file://default.series \
-    file://crinit.d \
+    file://crinit.d/elosd.crinit \
+    file://crinit.d/modules-load.crinit \
+    file://crinit.d/mount.crinit \
+    file://crinit.d/network.crinit \
+    file://crinit.d/ntptime.crinit \
+    file://crinit.d/ubus.crinit \
 "
 
 do_install(){

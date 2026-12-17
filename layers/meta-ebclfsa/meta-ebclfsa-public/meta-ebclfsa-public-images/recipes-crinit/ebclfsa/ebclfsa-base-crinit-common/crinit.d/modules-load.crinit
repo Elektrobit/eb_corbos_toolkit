@@ -1,0 +1,8 @@
+# loads the kernel modules listed in /etc/modules-load.d/*.conf
+NAME = modules-load
+
+COMMAND = /usr/sbin/ebclfsa-modules-load.sh
+
+DEPENDS = ""
+PROVIDES = modules-load:wait
+RESPAWN = NO

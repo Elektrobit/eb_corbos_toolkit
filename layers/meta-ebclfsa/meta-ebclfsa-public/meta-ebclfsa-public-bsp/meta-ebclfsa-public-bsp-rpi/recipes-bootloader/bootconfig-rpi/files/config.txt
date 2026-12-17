@@ -1,12 +1,35 @@
 enable_uart=1
 uart_2ndstage=1
-kernel=/vmlinux-6.12.94-cip26
 auto_initramfs=0
 arm_64bit=1
+enable_jtag_gpio=1
+
+# Route the PL011 UART to GPIO14/GPIO15 for the physical console used by U-Boot,
+# Linux, and the EBcL hypervisor instead of the Bluetooth mini-UART.
+dtoverlay=miniuart-bt
+
+# Start U-Boot, which performs the rest of the boot sequence and is more flexible
+# when it comes to experimentation.
+kernel=/uboot-rpi4b.bin
+
+# Run TF-A BL31 as the ARM stub. It provides the PSCI implementation the EBcL
+# hypervisor needs to start and stop the secondary cores, and hands over to
+# U-Boot in EL2. The stock Raspberry Pi stub only offers a spin table.
+armstub=bl31-rpi4b.bin
+
+# Route the peripheral interrupts to the GIC-400. Required both by TF-A and by
+# the EBcL hypervisor, whose Fiasco PF_RPI_RPI4 platform drives GICv2.
+enable_gic=1
 
 # console on HDMI
 # noaudio: skip HDMI-audio ASoC/PCM registration in vc4_hdmi, which otherwise
 # defers forever (-517) and prevents the DRM card (/dev/dri) from coming up.
+#
+# The HDMI console can go dark a few seconds into the boot, when vc4-kms-v3d
+# takes the display over from the firmware framebuffer. The kernel command line
+# forces the HDMI-A-1 connector on (video=HDMI-A-1:1920x1080@60e) and disables
+# console blanking (consoleblank=0) to keep the console visible across that
+# handover. HDMI-A-1 is the HDMI0 port, the one next to the USB-C power socket.
 dtoverlay=vc4-kms-v3d-pi4,noaudio
 max_framebuffers=2
 

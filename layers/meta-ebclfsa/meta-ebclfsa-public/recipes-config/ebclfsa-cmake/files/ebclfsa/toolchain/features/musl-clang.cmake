@@ -54,8 +54,6 @@ set(CMAKE_C_FLAGS " \
 
 set(CMAKE_CXX_FLAGS " \
     ${COMMON_LINKER_FLAGS} \
-    -fno-exceptions \
-    -fno-rtti \
     -cxx-isystem ${LIBCXX_INCLUDE_DIR}/c++/v1 \
     -cxx-isystem ${LISA_LIBC_PREFIX}/include \
     -cxx-isystem ${CLANG_INCLUDEDIR} \

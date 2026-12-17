@@ -1,7 +1,7 @@
 NAME = netifd-network
 
 COMMAND = /sbin/netifd -r /etc/resolv.conf -c /etc/config/
-DEPENDS = ubus:spawn
+DEPENDS = ubus:spawn modules-load:wait
 PROVIDES = network:spawn
 RESPAWN = YES
 RESPAWN_RETRIES = 3

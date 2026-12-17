@@ -22,9 +22,23 @@ create_key() {
     fi
 }
 
-create_key "Creating SSH2 RSA key; this may take some time ..." \
-    /etc/ssh/ssh_host_rsa_key -t rsa
-create_key "Creating SSH2 ECDSA key; this may take some time ..." \
-    /etc/ssh/ssh_host_ecdsa_key -t ecdsa
-create_key "Creating SSH2 ED25519 key; this may take some time ..." \
-    /etc/ssh/ssh_host_ed25519_key -t ed25519
+# The generated key types can be restricted, e.g. in test images, by setting
+# SSH_HOST_KEY_TYPES in /etc/default/ebclfsa-openssh-server-host-keys. sshd must
+# then be configured with matching HostKey entries.
+SSH_HOST_KEY_TYPES="rsa ecdsa ed25519"
+if [ -r /etc/default/ebclfsa-openssh-server-host-keys ]; then
+    . /etc/default/ebclfsa-openssh-server-host-keys
+fi
+
+for type in ${SSH_HOST_KEY_TYPES}; do
+    case "${type}" in
+        rsa|ecdsa|ed25519) ;;
+        *)
+            echo "Unsupported SSH host key type: ${type}" >&2
+            exit 1
+            ;;
+    esac
+    name=$(echo "${type}" | tr '[:lower:]' '[:upper:]')
+    create_key "Creating SSH2 ${name} key; this may take some time ..." \
+        "/etc/ssh/ssh_host_${type}_key" -t "${type}"
+done

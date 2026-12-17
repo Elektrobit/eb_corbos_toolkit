@@ -23,6 +23,7 @@ IMAGE_INSTALL:append = " \
     elos-plugin-scanner-oomkiller \
     elos-plugin-scanner-shmem \
     elos-plugin-scanner-syslog \
+    elosc \
 "
 
 # Common system packages
@@ -33,6 +34,7 @@ IMAGE_INSTALL:append = " \
     bash \
     bsdutils \
     ca-certificates \
+    can-utils \
     coreutils \
     cryptsetup-bin \
     diffutils \

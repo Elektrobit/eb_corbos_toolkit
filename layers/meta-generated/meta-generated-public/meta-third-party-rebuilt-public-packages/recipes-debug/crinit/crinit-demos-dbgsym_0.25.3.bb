@@ -12,9 +12,9 @@ SRC_URI = " \
     ${REPO_THIRD_PARTY_REBUILT_BY_ELEKTROBIT}/pool/main/c/crinit/crinit-demos-dbgsym_0.25.3_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "d5f464aac2385e60252fa9b6fb010c76"
-SRC_URI[deb0.sha1sum] = "0df50ed1061edaf864f28bd6abd75f5efd90e6d7"
-SRC_URI[deb0.sha256sum] = "13e406d9b6a23ccf19fccdf00aaf432c4add576816ab82ff93d7f1327ba8ca70"
+SRC_URI[deb0.md5sum] = "9f24e0733a0219feda534b5df11933c3"
+SRC_URI[deb0.sha1sum] = "07dda7c0a423cd428d6d4ab6d38b6f49f6aaa4c6"
+SRC_URI[deb0.sha256sum] = "e8f8db3e0af4ac60ab7fface5c8d278127c50c58677710c0f2c4413b173763f6"
 
 RDEPENDS = " \
     crinit-demos \

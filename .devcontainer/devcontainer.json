@@ -4,7 +4,7 @@
     "name": "EB corbos Toolkit",
     // the container is updated by CI directly "in place" with the same tag,
     // so we always need to pull the latest image manually before starting the container
-    "image": "ghcr.io/elektrobit/eb-corbos-toolkit-devcontainer-amd64:v32",
+    "image": "ghcr.io/elektrobit/eb-corbos-toolkit-devcontainer-amd64:v33",
     // set the tag to local if you are using a locally built image
     // "image": "artifactory.elektrobit.com/eb_corbos_linux-releases-docker/eb-corbos-toolkit/devcontainer-amd64:local",
     "initializeCommand": ".devcontainer/lifecycle/run.sh --profile dev initializeCommand",
@@ -38,6 +38,11 @@
             "source": "/dev",
             "target": "/dev",
             "type": "bind"
+        },
+        {
+            "source": "gh-config",
+            "target": "/home/developer/.config/gh",
+            "type": "volume"
         },
         {
             "source": "eb-corbos-toolkit-bash-history-${devcontainerId}",

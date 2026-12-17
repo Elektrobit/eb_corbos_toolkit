@@ -35,8 +35,10 @@ IMAGE_INSTALL:append = " \
     ebclfsa-fastdev-crinit-earlysetup\
 "
 
-# BSP-specific packages
+# BSP-specific packages, set by the machine configuration
+EBCLFSA_BSP_PACKAGES ??= ""
 IMAGE_INSTALL:append = " \
+    ${EBCLFSA_BSP_PACKAGES} \
     ${EBCLFSA_FASTDEV_FSTAB_CONFIG} \
     ${EBCLFSA_FASTDEV_NETWORK_CONFIG} \
     ${EBCLFSA_FASTDEV_SERIAL_CONFIG} \

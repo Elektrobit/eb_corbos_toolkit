@@ -24,9 +24,9 @@ SRC_URI = " \
     ${REPO_THIRD_PARTY_REBUILT_BY_ELEKTROBIT}/pool/main/c/crinit/libcrinit-client-dev_0.25.3_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "3ff3c8f62710b871e43f2d6e0c210a50"
-SRC_URI[deb0.sha1sum] = "d9d24d28aa410e4ee224852b3730802f15e6088d"
-SRC_URI[deb0.sha256sum] = "073a481fa2c57704bb39668634bed0e277de55a981ba856521d439da9cfa08c6"
+SRC_URI[deb0.md5sum] = "294f68d5c190a47db2ff515fb8d2929d"
+SRC_URI[deb0.sha1sum] = "e51f8aa7a314928e904b5e42ab1bb8b16f82af55"
+SRC_URI[deb0.sha256sum] = "ba09f05d13e8cdcbd6d706afb8c4a3935c651d5cf3c77835bcf25d9db0979ccb"
 
 RDEPENDS = " \
     libcrinit-client0 \
