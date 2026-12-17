@@ -10,7 +10,7 @@ ${CONFIGURE_CMD}
         # Kernel location
         KERNEL="\\\${DEPLOY_DIR}/\\\${TARGET}-trixie-\\\${DISTRO}-ebcl-qemuarm64-vmlinux"
         # Kernel arguments
-        KERNEL_ARGS=("-append" "root=/dev/vda1 sdk_enable lisa_syscall_whitelist=2026 rw sharedmem.enable_sharedmem=0 init=/usr/bin/ebclfsa-cflinit")
+        KERNEL_ARGS=("-append" "video=1920x1080 fbcon=font:TER16x32 root=/dev/vda1 sdk_enable lisa_syscall_whitelist=2026 rw sharedmem.enable_sharedmem=0 init=/usr/bin/ebclfsa-cflinit")
         # Forward SSH and GDB ports
         NETWORK_ARGS="\\\${NETWORK_ARGS},hostfwd=tcp::10022-:22,hostfwd=tcp::3333-:3333"
         # Graphics: virtio-gpu + input devices (only used when --display is not nographic)

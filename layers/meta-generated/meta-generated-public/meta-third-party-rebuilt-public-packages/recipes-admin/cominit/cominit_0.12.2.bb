@@ -22,9 +22,9 @@ SRC_URI = " \
     ${REPO_THIRD_PARTY_REBUILT_BY_ELEKTROBIT}/pool/main/c/cominit/cominit_0.12.2_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "2ba8cc8c1e91cfac07810015f549f5e7"
-SRC_URI[deb0.sha1sum] = "f43d4121f1e531dad456218a848a1673634da196"
-SRC_URI[deb0.sha256sum] = "71161ecf577341b8f38c5a76888d952c1c05f0a2e263287ca07fb08d685f154c"
+SRC_URI[deb0.md5sum] = "7aa161915cd551380e39295916122f6c"
+SRC_URI[deb0.sha1sum] = "563d6e94d7d4ac440014c5b855fb037cec899a02"
+SRC_URI[deb0.sha256sum] = "cda12355e2778bcd4bb07277704e811130fb504b8325e1d62af44fb05cc2bd22"
 
 RDEPENDS = " \
     libc6 \

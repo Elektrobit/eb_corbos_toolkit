@@ -1,0 +1,16 @@
+NAME = weston
+
+ENV_SET = XDG_RUNTIME_DIR "/run/user/0"
+
+# Prepare the runtime directory for Weston/Wayland, then start the compositor.
+# The last command runs for the lifetime of the task. Weston reads its
+# configuration from /etc/xdg/weston/weston.ini (see weston-default-<machine>).
+COMMAND = /bin/mkdir -p -m 0700 /run/user/0
+COMMAND = /usr/bin/weston
+
+DEPENDS = udevd:wait
+
+RESPAWN = YES
+RESPAWN_RETRIES = 3
+
+# Clients need: WAYLAND_DISPLAY=wayland-1 and XDG_RUNTIME_DIR=/run/user/0

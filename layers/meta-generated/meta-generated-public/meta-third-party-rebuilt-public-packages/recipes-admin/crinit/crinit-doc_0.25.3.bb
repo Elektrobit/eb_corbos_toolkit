@@ -24,8 +24,8 @@ SRC_URI = " \
     ${REPO_THIRD_PARTY_REBUILT_BY_ELEKTROBIT}/pool/main/c/crinit/crinit-doc_0.25.3_all.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "defac3a44ca517a2cacc43aa41cf9f73"
-SRC_URI[deb0.sha1sum] = "7e09da33d248170f50300093d88b053f29162459"
-SRC_URI[deb0.sha256sum] = "5ce9a0e28f4b00ef86db0d4ad983a25788c96a48fc435f63ae22a7a4cc70f97d"
+SRC_URI[deb0.md5sum] = "7177e95e2adb41504e942c9bdff016b8"
+SRC_URI[deb0.sha1sum] = "b99349c66fcd73cb2012aabe6b36bed66eb66458"
+SRC_URI[deb0.sha256sum] = "5976426e92f0dcc77f04990264489c558bdbae324bd820c24ed437e1a3f63443"
 
 

@@ -14,12 +14,12 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC}/pool/main/l/lisa-libcxx/lisa-libcxx_20.1.0+ATfE.tar.gz;name=src1 \
 "
 
-SRC_URI[src0.md5sum] = "d55998fd1e8ca94bffe9c738e7fbbdcf"
-SRC_URI[src0.sha1sum] = "dd3c697c0b037434720ffdbcd81f3d6cc646a74b"
-SRC_URI[src0.sha256sum] = "9069170bc57e9c76bc1c252e37cd65f8f4336358ea1784ccc89031a5f357f257"
-SRC_URI[src1.md5sum] = "bac5477ca6cef7e142cc06be192463ab"
-SRC_URI[src1.sha1sum] = "dc4a4d5c7807d9a91881a0753b6fff90b94526a5"
-SRC_URI[src1.sha256sum] = "e56fa56eaf699af8cbfbf858362e154ef3e9438788c919d109deb4bf9e687d2b"
+SRC_URI[src0.md5sum] = "5b2a851542d2c5f69d8741499eea36cb"
+SRC_URI[src0.sha1sum] = "4dda2572d9712493235e3980948ef91d427e0d64"
+SRC_URI[src0.sha256sum] = "86d33d7841e7b79709ad7d0d7baf8eceac1ab49fac0e0afdbf1ef009b94dd356"
+SRC_URI[src1.md5sum] = "8a72a588d4ef01c6f5f69bf998787032"
+SRC_URI[src1.sha1sum] = "b470fba81cad4585ce7f839ef7cfa7ba2497384e"
+SRC_URI[src1.sha256sum] = "8d54c26293e9726a2c76d742d15351ae4a9be5ef281b763cb03dbf20e65a14f9"
 
 PROVIDES = " \
     lisa-libcxx-dev \

@@ -50,6 +50,9 @@ repos:
       reproducible-builds:
         repo: isar
         path: "../../kas/patches/public/isar/reproducible-builds"
+      fix-bwrap-merged-usr:
+        repo: isar
+        path: "../../kas/patches/public/isar/fix-bwrap-merged-usr"
 
 local_conf_header:
   kernel: |

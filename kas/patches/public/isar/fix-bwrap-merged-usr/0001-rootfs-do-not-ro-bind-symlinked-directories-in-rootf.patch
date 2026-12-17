@@ -1,0 +1,41 @@
+From ad1ebec3f2d8bd675830e46e1d864e3f3d80bbc7 Mon Sep 17 00:00:00 2001
+From: Elektrobit <info@elektrobit.com>
+Date: Mon, 30 Nov 2026 13:34:04 +0100
+Subject: [PATCH] rootfs: do not ro-bind symlinked directories in rootfs_cmd
+
+On a merged-usr rootfs, /bin, /lib and /lib64 are symlinks to their
+counterparts below /usr. rootfs_cmd tests them with "[ -d ]", which
+follows the symlink, and then ro-binds the directory onto the symlink
+in the new root. Since bubblewrap 0.12.0 mounting on a symlink
+destination is rejected:
+
+  bwrap: Can't mount on symlink destination /bin
+
+and every rootfs_cmd call fails, e.g. rootfs_install_pkgs_download.
+
+Skip symlinks, the directories they point to are covered by the ro-bind
+of /usr. Real directories of an unmerged-usr rootfs are still bound
+read-only as before.
+
+Signed-off-by: Elektrobit <info@elektrobit.com>
+---
+ meta/classes-recipe/rootfs.bbclass | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/meta/classes-recipe/rootfs.bbclass b/meta/classes-recipe/rootfs.bbclass
+index 5aa161bb..04eaa82a 100644
+--- a/meta/classes-recipe/rootfs.bbclass
++++ b/meta/classes-recipe/rootfs.bbclass
+@@ -124,8 +124,9 @@ rootfs_cmd() {
+     fi
+     shift  # remove "--", command and its arguments follows
+ 
++    # bin, lib and lib64 are only real directories on unmerged-usr rootfs
+     for ro_d in bin etc lib lib64 sys usr var; do
+-        [ -d ${bwrap_rootfs}/${ro_d} ] || continue
++        [ -d ${bwrap_rootfs}/${ro_d} ] && [ ! -L ${bwrap_rootfs}/${ro_d} ] || continue
+         bwrap_args="${bwrap_args} --ro-bind ${bwrap_rootfs}/${ro_d} /${ro_d}"
+     done
+ 
+-- 
+2.47.3

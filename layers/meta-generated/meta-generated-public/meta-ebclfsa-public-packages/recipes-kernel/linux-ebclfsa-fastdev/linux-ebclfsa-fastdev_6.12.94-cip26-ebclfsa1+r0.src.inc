@@ -14,12 +14,12 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC}/pool/main/l/linux-ebclfsa-fastdev/linux-ebclfsa-fastdev_6.12.94-cip26-ebclfsa1+r0.tar.gz;name=src1 \
 "
 
-SRC_URI[src0.md5sum] = "ba9dc7f5bccb3a9c8bfce8a5a97cf4c4"
-SRC_URI[src0.sha1sum] = "037b5dbcb98db0403e10eb34dde084568774f058"
-SRC_URI[src0.sha256sum] = "c553b3196ee886cb3c9a44c8485e5b9b65934ee0af44d2a6340e9a9e4d40108a"
-SRC_URI[src1.md5sum] = "d478049e7929da907f6abbc53d951e85"
-SRC_URI[src1.sha1sum] = "7b49eec74c3916e2332d7df0bbf8cf4a4bcf1f5b"
-SRC_URI[src1.sha256sum] = "f44112c22af5bbf653ede1e29b0589e30e34662f98a8d2b12afdfa913a4d9c98"
+SRC_URI[src0.md5sum] = "612618a5b130be57c4f7b21af17eaa11"
+SRC_URI[src0.sha1sum] = "9f71fae3fb130788f39cd6f555cb23070642d0fd"
+SRC_URI[src0.sha256sum] = "811e778f5ea0644a64b4f69632f595f1d7732c586b3461bbd16f4eadd118adc7"
+SRC_URI[src1.md5sum] = "a0888c589c3a8853d30b2d73dc602596"
+SRC_URI[src1.sha1sum] = "312237f9ec800cd3ae23a8f8ffba43b6227aba1c"
+SRC_URI[src1.sha256sum] = "4b7f7b838f021d467da83ca4b0418ac3211c4b5e41570f20aebd1d9603f35709"
 
 PROVIDES = " \
     linux-headers-ebclfsa-fastdev \

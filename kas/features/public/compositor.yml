@@ -5,13 +5,24 @@ header:
   includes:
     - kas/features/public/graphics.yml
 
+repos:
+  meta-features-public-compositor-integration:
+    path: "layers/meta-features/meta-features-public/meta-features-public-compositor/meta-features-public-compositor-integration"
+    layers:
+      .:
+
 local_conf_header:
   compositor_feature: |
+    # Default weston configuration package, selected per machine
+    # This default can be overwritten by any other feature, depending the compositor feature.
+    WESTON_CFG_PKG ?= "weston-default-${MACHINE}"
+
     COMPOSITOR_FEATURE_EXAMPLE_INTEGRATION = " \
       weston \
       xwayland \
       udev \
       ebclfsa-base-crinit-weston \
+      ${WESTON_CFG_PKG} \
     "
 
     COMPOSITOR_FEATURE_EXAMPLE_INTEGRATION_SIZE_MB = "128"

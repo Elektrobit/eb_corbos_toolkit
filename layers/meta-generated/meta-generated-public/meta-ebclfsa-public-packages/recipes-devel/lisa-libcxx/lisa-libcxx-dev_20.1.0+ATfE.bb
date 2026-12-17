@@ -12,8 +12,8 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC}/pool/main/l/lisa-libcxx/lisa-libcxx-dev_20.1.0+ATfE_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "ebc98f818313654566211537db757810"
-SRC_URI[deb0.sha1sum] = "eeba98e70d2531b95b2cf4410a7341e444822ed1"
-SRC_URI[deb0.sha256sum] = "191d519c8abc39193958515938d0587890b11ae28e7b4e0b67622418095c8c79"
+SRC_URI[deb0.md5sum] = "e100e569c8bd507f7c294a4550c34018"
+SRC_URI[deb0.sha1sum] = "678e119b37c4e0acb7b2f2715b5edf5e559187e2"
+SRC_URI[deb0.sha256sum] = "e437ecf5556a26cd1ef799e56a31cc82440c65cb08ef6c5b225a0153d4ecc217"
 
 

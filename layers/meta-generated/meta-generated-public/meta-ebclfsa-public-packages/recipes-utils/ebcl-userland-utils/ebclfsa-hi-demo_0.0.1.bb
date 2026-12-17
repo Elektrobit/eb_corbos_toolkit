@@ -14,9 +14,9 @@ SRC_URI = " \
     ${REPO_EBCLFSA_PUBLIC_BINARY}/pool/main/e/ebcl-userland-utils/ebclfsa-hi-demo_0.0.1_arm64.deb;name=deb0 \
 "
 
-SRC_URI[deb0.md5sum] = "0a163d21524133bde912851f6fbd6cd5"
-SRC_URI[deb0.sha1sum] = "e275072e60c518ff08cebce1d31f3e2f713d2f73"
-SRC_URI[deb0.sha256sum] = "8603acf09cf48d58ce5bc5253799b878bfd590e0b0b494a16ac079e5175500b3"
+SRC_URI[deb0.md5sum] = "62c51522dfaf54c01ff229c27fa87fc2"
+SRC_URI[deb0.sha1sum] = "13076f95751087661c4effaae86a6dc09268b5c4"
+SRC_URI[deb0.sha256sum] = "bcda7fc578ec42a5825f1dfb69081c6059d38377b273678cd1b13eee0da54146"
 
 RDEPENDS = " \
     musl \

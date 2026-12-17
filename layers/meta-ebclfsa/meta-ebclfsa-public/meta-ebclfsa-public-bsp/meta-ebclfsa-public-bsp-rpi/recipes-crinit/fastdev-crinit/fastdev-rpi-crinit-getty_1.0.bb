@@ -10,12 +10,12 @@ DEBIAN_DEPENDS:append = " , ${@ ', '.join(d.getVar('DEPENDS').split()) }"
 
 SRC_URI = " \
     file://getty-tty1.crinit \
-    file://getty-ttyS0.crinit \
+    file://getty-ttyAMA0.crinit \
 "
 
 do_install(){
     install -Dm0644 -t ${D}/etc/crinit/crinit.d ${WORKDIR}/getty-tty1.crinit
-    install -Dm0644 -t ${D}/etc/crinit/crinit.d ${WORKDIR}/getty-ttyS0.crinit
+    install -Dm0644 -t ${D}/etc/crinit/crinit.d ${WORKDIR}/getty-ttyAMA0.crinit
 }
 
 DEBIAN_RULES_REQUIRES_ROOT = "no"
